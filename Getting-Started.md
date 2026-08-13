@@ -2,9 +2,9 @@
 
 Use the normal EconomyCraft jar that matches the Minecraft version and loader of the addon.
 
-Add that jar as a mod compile dependency in the addon project and as a local runtime mod when testing. The exact Gradle configuration depends on the loader build plugin. The same EconomyCraft jar and Architectury API must be present in the development server.
+Add that jar as a mod compile dependency in the addon project.
 
-Declare `economycraft` as a required mod dependency if the addon cannot work without it.
+Declare `economycraft` as a required mod dependency.
 
 There is no separate runtime API mod and no loader-specific API entry point.
 
