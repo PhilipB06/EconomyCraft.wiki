@@ -28,7 +28,7 @@ The API does not check:
 - Player balance.
 - Daily sell limits.
 - Item damage or container-content sell restrictions.
-- Whether the Server Shop or selling is enabled.
+- Whether the shop or selling is enabled.
 - Category visibility or menu navigation.
 
 ---
@@ -87,6 +87,6 @@ UUID playerId();
 long balance();
 ```
 
-Names are deliberately not part of the result. Entries remain usable when a UUID cannot be resolved to a current player name. The calling addon may resolve names separately when it needs to display them.
+Names are deliberately not part of the result. Entries remain usable when a UUID cannot be resolved to a current player name. The calling mod may resolve names separately when it needs to display them.
 
 Only stored balances appear on the leaderboard. Reading an unknown UUID through `getBalance(...)` initializes and stores it, after which it can appear in later leaderboard queries.
