@@ -40,6 +40,8 @@ server.execute(() -> {
 });
 ```
 
+`Translations` and `Translator` are the exception: they work from any thread. See [Translations](https://github.com/PhilipB06/EconomyCraft/wiki/Translations).
+
 ---
 
 ## Services

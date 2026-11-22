@@ -233,9 +233,59 @@ public interface ListenerRegistration extends AutoCloseable {
 
 ---
 
+## Translations
+
+```java
+public final class Translations {
+    public static final String FALLBACK_LANGUAGE = "en_us";
+    public static final String LANGUAGE_NAME_KEY = "economycraft.language.name";
+
+    public static void registerNamespace(String namespace, Class<?> owner);
+
+    public static Translator of(ServerPlayer player);
+    public static Translator of(CommandSourceStack source);
+    public static Translator ofLanguage(String language);
+    public static Translator serverDefault();
+
+    public static String languageOf(ServerPlayer player);
+    public static String defaultLanguage();
+    public static String forcedLanguage();
+    public static String languageName(String language);
+    public static Set<String> languages();
+
+    public static Component itemName(ItemStack stack);
+    public static Component plainName(Component name);
+}
+```
+
+- `registerNamespace` loads `assets/<namespace>/translations/<language>.json` from the owner's jar. Keys must start with `<namespace>.`.
+- `forcedLanguage` returns the default language when `language.force_language` is on, otherwise `""`.
+- `plainName` keeps a plain or translatable name as it is and turns any other name into plain text.
+
+See [Translations](https://github.com/PhilipB06/EconomyCraft/wiki/Translations) for the file format, plurals and fallbacks.
+
+## Translator
+
+```java
+public final class Translator {
+    public String language();
+    public boolean has(String key);
+
+    public MutableComponent tr(String key, Object... args);
+    public MutableComponent plural(String key, long count, Object... args);
+
+    public String string(String key, Object... args);
+    public String pluralString(String key, long count, Object... args);
+}
+```
+
+`tr` and `plural` return `Component.translatableWithFallback(...)` with the text already filled in for the translator's language. Two translators are equal when they use the same language.
+
+---
+
 ## General contract
 
-- All calls are server-thread-only.
+- All calls are server-thread-only, except `Translations` and `Translator`.
 - UUID arguments support offline players.
 - Calling mods handle their own permissions.
 - Normal absent values use `Optional`, `OptionalLong` or an empty immutable list instead of `null`.
