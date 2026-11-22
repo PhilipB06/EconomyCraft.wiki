@@ -258,11 +258,7 @@ public final class Translations {
 }
 ```
 
-- `registerNamespace` loads `assets/<namespace>/translations/<language>.json` from the owner's jar. Keys must start with `<namespace>.`.
-- `forcedLanguage` returns the default language when `language.force_language` is on, otherwise `""`.
-- `plainName` keeps a plain or translatable name as it is and turns any other name into plain text.
-
-See [Translations](https://github.com/PhilipB06/EconomyCraft/wiki/Translations) for the file format, plurals and fallbacks.
+`forcedLanguage()` returns `""` when `language.force_language` is off. See [Translations](https://github.com/PhilipB06/EconomyCraft/wiki/Translations) for how to use them.
 
 ## Translator
 
@@ -278,8 +274,6 @@ public final class Translator {
     public String pluralString(String key, long count, Object... args);
 }
 ```
-
-`tr` and `plural` return `Component.translatableWithFallback(...)` with the text already filled in for the translator's language. Two translators are equal when they use the same language.
 
 ---
 
